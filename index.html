@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sen Alana · Alan’s Dream</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='24' rx='6' fill='%23f0a80c'/%3E%3Cpath d='M9 8h6v8H9zM17 8h6v8h-6z' fill='%231c2329'/%3E%3Ccircle cx='11' cy='21' r='2' fill='%23fff3c8'/%3E%3Ccircle cx='21' cy='21' r='2' fill='%23fff3c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Alan's Dream"></canvas>
+<div id="title"><div class="panel">
+  <p id="sub"></p><h1 id="name"></h1>
+  <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <button id="start" disabled></button>
+  <p id="gentle"></p><p id="help"></p>
+  <div id="langs"></div>
+</div></div>
+<div id="caption" role="status" aria-live="polite"></div>
+<div id="prompts"></div>
+<div id="opts" hidden><button id="oSound"></button><button id="oCalm"></button><button id="oView"></button></div>
+<div id="stick" hidden><i></i></div>
+<div id="end" hidden><h2></h2><p></p><button></button></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "ubahn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Alan's dream: an U-Bahn from an attic in Szczecin to Alexanderplatz",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "assets": "node tools/fetch-assets.mjs && node tools/build-human.mjs",
+    "bake": "node tools/bake.mjs"
+  },
+  "dependencies": {
+    "n8ao": "^2.1.2",
+    "three": "^0.188.0"
+  },
+  "overrides": {
+    "postprocessing": {
+      "three": "$three"
+    }
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.5"
+  }
+}

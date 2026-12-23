@@ -1,0 +1,9 @@
+<!doctype html><body style="margin:0;background:#888"><script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search);const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=THREE.AgXToneMapping;
+const s=new THREE.Scene();s.background=new THREE.Color('#667');s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;s.environmentIntensity=.6;const d=new THREE.DirectionalLight(0xffffff,2);d.position.set(1,2,3);s.add(d);
+const names=q.get('m').split(',');let x=0;const L=new GLTFLoader();
+for(const n of names){const g=await L.loadAsync('/assets/models/'+n+'.glb');const o=g.scene;const b=new THREE.Box3().setFromObject(o);const z=b.getSize(new THREE.Vector3());console.log(n,JSON.stringify([b.min.toArray(),b.max.toArray()].flat().map(v=>+v.toFixed(2))));o.traverse(m=>m.isMesh&&console.log('  ',m.name,m.material.name,m.material.transparent,m.material.metalness));o.position.x=x-b.min.x;x+=z.x+.3;o.position.y=-b.min.y;s.add(o)}
+const h=+(q.get('h')||1),dist=+(q.get('d')||3);for(const [i,a] of [[0,0],[1,.5],[2,.25]].entries()){}
+const c=new THREE.PerspectiveCamera(+(q.get('f')||35),innerWidth/innerHeight,.05,50);const cx=(x-.3)/2,a=+(q.get('a')||0);c.position.set(cx+Math.sin(a)*dist,h+.1,Math.cos(a)*dist);c.lookAt(cx,h,0);r.render(s,c);window.ready=true;
+</script>

@@ -1,0 +1,16 @@
+<!doctype html><body style="margin:0;background:#888"><script type="module">
+import * as THREE from 'three';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {createCat} from '/src/actors/cat.js';import {createMoose} from '/src/actors/moose.js';import {createPerson} from '/src/actors/alan.js';import {plush} from '/src/world/train.js';import {furMesh,tickFur} from '/src/core/fur.js';
+const q=new URLSearchParams(location.search);const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.append(r.domElement);r.toneMapping=THREE.AgXToneMapping;r.shadowMap.enabled=true;
+const s=new THREE.Scene();s.background=new THREE.Color('#8a8f98');s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment()).texture;s.environmentIntensity=.7;const d=new THREE.DirectionalLight(0xfff0dd,2.5);d.position.set(1.5,2.5,2);d.castShadow=true;d.shadow.bias=-.001;s.add(d);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(20,20).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#999'}));f.receiveShadow=true;s.add(f);
+const w=q.get('w');let u=[],c=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.05,50);const A=+(q.get('a')||.7),D=+(q.get('d')||1.2),H=+(q.get('h')||.2);let tgt=new THREE.Vector3(0,H,0);
+const t0=performance.now();
+if(w==='cat'){const a=createCat();s.add(a.group);if(q.get('walk')){a.state.mode='walk';a.state.sit=0;a.state.target=new THREE.Vector3(0,0,99);a.state.max=.7}u.push((t,dt)=>{a.update(t,dt);a.group.position.set(0,0,0)});}
+if(w==='moose'){const a=createMoose();a.group.position.y=.45;s.add(a.group);u.push((t,dt)=>a.update(t,dt));}
+if(w==='alan'||w==='mother'){const a=await createPerson(w);a.state.mode=q.get('m')||'stand';a.state.speed=+(q.get('s')||0);s.add(a.group);u.push((t,dt)=>a.update(t,dt));}
+if(w==='seat'){const m=furMesh(plush(1.9,.17,.5,.075,.022),{shells:24,length:.042,density:175,color:'#c98436',root:.42,droop:.75,curl:.9,thick:.95,stripes:.55,sheen:.7,sheenColor:'#ffd9a0'});m.position.y=.2;s.add(m);}
+if(q.get('sh'))s.traverse(m=>{if(m.isMesh&&m.castShadow&&m.isSkinnedMesh&&m.material.colorWrite===false){m.material=new THREE.MeshStandardMaterial({color:'#a55'});console.log('sm',m.geometry.attributes.position.count,m.geometry.index.count)}});const X=q.get('x');if(X)s.traverse(m=>{if(!m.isSkinnedMesh||!m.parent)return;const fur=m.geometry.isInstancedBufferGeometry;if(X.includes('f')&&fur)m.visible=false;if(X.includes('d')&&!fur)m.material=new THREE.MeshStandardMaterial({side:2});if(X.includes('c')&&!fur){m.geometry=m.geometry.clone();}if(X.includes('k')&&!fur){m.geometry.deleteAttribute('furLen');m.geometry.deleteAttribute('color')}});console.log('build ms',Math.round(performance.now()-t0));
+c.position.set(Math.sin(A)*D,H+D*.25,Math.cos(A)*D);c.lookAt(tgt);
+const T=+(q.get('t')||1.5);for(let t=0;t<T;t+=1/60)u.forEach(x=>x(t,1/60));r.render(s,c);window.ready=true;
+</script>

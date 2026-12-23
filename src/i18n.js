@@ -1,0 +1,46 @@
+export const LANGS = { pl: 'Polski', de: 'Deutsch', en: 'English' };
+const T = {
+  title: { pl: 'Sen Alana', de: 'Alans Traum', en: 'Alan’s Dream' },
+  subtitle: { pl: 'Szczecin → Berlin, tej nocy', de: 'Szczecin → Berlin, heute Nacht', en: 'Szczecin → Berlin, tonight' },
+  start: { pl: 'Zacznij śnić', de: 'Träum los', en: 'Start dreaming' }, loading: { pl: 'Zasypianie', de: 'Einschlafen', en: 'Falling asleep' },
+  sound: { pl: 'Dźwięk', de: 'Ton', en: 'Sound' }, calm: { pl: 'Spokojny obraz', de: 'Ruhiges Bild', en: 'Calm picture' }, view: { pl: 'Oczami Alana', de: 'Mit Alans Augen', en: 'Through Alan’s eyes' },
+  help: { pl: 'Chodzenie: W A S D lub strzałki · Rozglądanie: myszka · Akcja: E · Widok: V', de: 'Gehen: W A S D oder Pfeile · Umsehen: Maus · Aktion: E · Ansicht: V', en: 'Walk: W A S D or arrows · Look: mouse · Action: E · View: V' },
+  gentle: { pl: 'Nie ma pośpiechu. W tym śnie nie można przegrać.', de: 'Keine Eile. In diesem Traum kann man nicht verlieren.', en: 'There is no hurry. You cannot lose in this dream.' },
+  wake1: { pl: 'Alan się budzi. Jeszcze noc.', de: 'Alan wacht auf. Es ist noch Nacht.', en: 'Alan wakes up. It is still night.' },
+  wake2: { pl: 'Coś cicho dudni. Jakby pod podłogą.', de: 'Etwas brummt leise. Wie unter dem Fußboden.', en: 'Something hums, softly. As if beneath the floor.' },
+  goCorridor: { pl: 'Kot wyszedł na korytarz. Idź za nim.', de: 'Die Katze ist in den Flur gegangen. Geh ihr nach.', en: 'The cat has gone into the corridor. Follow her.' },
+  corridor: { pl: 'Korytarz. Taki jak zawsze.', de: 'Der Flur. So wie immer.', en: 'The corridor. The same as ever.' },
+  change1: { pl: '…chociaż nie. Dziś jest dłuższy. I wyższy.', de: '…oder doch nicht. Heute ist er länger. Und höher.', en: '…or perhaps not. Tonight it is longer. And taller.' },
+  change2: { pl: 'W korytarzu jest peron!', de: 'Im Flur ist ein Bahnsteig!', en: 'There is a platform in the corridor!' },
+  coming: { pl: 'I coś nadjeżdża.', de: 'Und da kommt etwas.', en: 'And something is coming.' },
+  arrive: { pl: 'U-Bahn. W naszym mieszkaniu.', de: 'Die U-Bahn. In unserer Wohnung.', en: 'The U-Bahn. In our apartment.' },
+  board: { pl: 'Drzwi są otwarte. Wsiądź.', de: 'Die Türen sind offen. Steig ein.', en: 'The doors are open. Step inside.' },
+  inside: { pl: 'Jest ciepło. Siedzenia są z futra.', de: 'Es ist warm. Die Sitze sind aus Fell.', en: 'It is warm. The seats are made of fur.' },
+  sitHint: { pl: 'Usiądź albo przywitaj się z maszynistą.', de: 'Setz dich hin oder begrüße den Fahrer.', en: 'Take a seat, or say hello to the driver.' },
+  moose: { pl: 'Łoś uchyla czapki. „Do Berlina? Proszę bardzo.”', de: 'Der Elch lüftet die Mütze. „Nach Berlin? Aber gern.“', en: 'The moose tips his cap. “To Berlin? With pleasure.”' },
+  moose2: { pl: 'Łoś kiwa głową. „Wszystko zgodnie z rozkładem.”', de: 'Der Elch nickt. „Alles nach Fahrplan.“', en: 'The moose nods. “Everything is on schedule.”' },
+  sea: { pl: 'Tory biegną po wodzie.', de: 'Die Gleise führen über das Wasser.', en: 'The rails run across the water.' },
+  cranes: { pl: 'Dźwigozaury świecą nam na drogę.', de: 'Die alten Hafenkräne leuchten uns den Weg.', en: 'The old harbour cranes light the way.' },
+  tram: { pl: 'Tramwaj jedzie razem z nami.', de: 'Eine Straßenbahn fährt neben uns her.', en: 'A tram is keeping us company.' },
+  dawn: { pl: 'Świta.', de: 'Es wird hell.', en: 'It is getting light.' }, tower: { pl: 'Tam! Wieża telewizyjna.', de: 'Da! Der Fernsehturm.', en: 'There! The television tower.' },
+  under: { pl: 'Pod Berlinem. Już niedaleko.', de: 'Unter Berlin. Gleich sind wir da.', en: 'Under Berlin. Nearly there.' },
+  alex: { pl: 'Alexanderplatz. Jesteśmy w Berlinie.', de: 'Alexanderplatz. Wir sind in Berlin.', en: 'Alexanderplatz. We are in Berlin.' },
+  exit: { pl: 'Wyjdź na peron. Schody prowadzą do światła.', de: 'Steig aus. Die Treppe führt ins Licht.', en: 'Step out. The stairs lead up to the light.' },
+  mum: { pl: 'Mama czeka na peronie.', de: 'Mama wartet auf dem Bahnsteig.', en: 'Mum is waiting on the platform.' },
+  mum2: { pl: '„Jesteś. Chodź, już świta.”', de: '„Da bist du ja. Komm, es wird hell.“', en: '“There you are. Come, it is getting light.”' },
+  plaza: { pl: 'Poranek w Berlinie. Tramwaje już jeżdżą.', de: 'Morgen in Berlin. Die Straßenbahnen fahren schon.', en: 'Morning in Berlin. The trams are already running.' },
+  home: { pl: 'Kiedy zechcesz wrócić, usiądź na ławce albo zejdź z powrotem do U-Bahnu.', de: 'Wenn du zurück möchtest, setz dich auf die Bank oder geh wieder hinunter zur U-Bahn.', en: 'When you want to go home, sit on the bench or go back down to the U-Bahn.' },
+  end1: { pl: 'Dzień dobry, Alan.', de: 'Guten Morgen, Alan.', en: 'Good morning, Alan.' }, end2: { pl: 'Kot siedzi na kołdrze. Na nocnej szafce leży bilet do Berlina.', de: 'Die Katze sitzt auf der Decke. Auf dem Nachttisch liegt eine Fahrkarte nach Berlin.', en: 'The cat is sitting on the blanket. On the nightstand lies a ticket to Berlin.' },
+  again: { pl: 'Śnij jeszcze raz', de: 'Noch einmal träumen', en: 'Dream it again' },
+  rose: { pl: 'Róża. Znowu urosła przez noc.', de: 'Die Rose. Sie ist über Nacht wieder gewachsen.', en: 'The rose. It has grown again overnight.' },
+  door: { pl: 'Zamknięte. Dziś wychodzi się inaczej.', de: 'Abgeschlossen. Heute geht man anders hinaus.', en: 'Locked. Tonight there is another way out.' },
+  tea: { pl: 'Herbata jest jeszcze gorąca. Ktoś tu był przed chwilą.', de: 'Der Tee ist noch heiß. Eben war noch jemand hier.', en: 'The tea is still hot. Someone was here a moment ago.' },
+  toy: { pl: 'Kolejka jeździ sama. Szybciej!', de: 'Die Modellbahn fährt von allein. Schneller!', en: 'The toy train is running by itself. Faster!' },
+  purr: { pl: 'Mruczy.', de: 'Sie schnurrt.', en: 'She purrs.' },
+  aSit: { pl: 'Usiądź', de: 'Hinsetzen', en: 'Sit down' }, aStand: { pl: 'Wstań', de: 'Aufstehen', en: 'Stand up' }, aPet: { pl: 'Pogłaszcz kota', de: 'Katze streicheln', en: 'Stroke the cat' }, aMoose: { pl: 'Przywitaj się z maszynistą', de: 'Den Fahrer begrüßen', en: 'Greet the driver' }, aMum: { pl: 'Przywitaj się z mamą', de: 'Mama begrüßen', en: 'Say hello to Mum' }, aLook: { pl: 'Popatrz', de: 'Anschauen', en: 'Look' }, aDoor: { pl: 'Spróbuj otworzyć', de: 'Öffnen', en: 'Try the door' }, aNap: { pl: 'Zamknij oczy (prosto do Berlina)', de: 'Augen schließen (direkt nach Berlin)', en: 'Close your eyes (straight to Berlin)' }, aHome: { pl: 'Wróć do domu', de: 'Nach Hause fahren', en: 'Go home' },
+};
+let lang = 'en';
+export const setLang = l => { lang = l; document.documentElement.lang = l; try { localStorage.setItem('alan.lang', l); } catch { /* private mode */ } };
+export const getLang = () => lang;
+export const t = k => T[k]?.[lang] ?? k;
+{ let l; try { l = localStorage.getItem('alan.lang'); } catch { /* private mode */ } setLang(l && LANGS[l] ? l : (navigator.languages ?? ['en']).map(x => x.slice(0, 2)).find(x => LANGS[x]) ?? 'en'); }
